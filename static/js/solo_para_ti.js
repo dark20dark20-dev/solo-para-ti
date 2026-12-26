@@ -9,35 +9,46 @@ const estadoMusica = document.getElementById("estado-musica");
 let inicioPreparado = false;
 
 function prepararCancion() {
-    if (!inicioPreparado && cancion.readyState >= 1) {
-        if (cancion.duration > 7) {
-            cancion.currentTime = 7;
-            inicioPreparado = true;
-        }
+    if (
+        !inicioPreparado &&
+        cancion.readyState >= 1 &&
+        cancion.duration > 7
+    ) {
+        cancion.currentTime = 7;
+        inicioPreparado = true;
     }
 }
 
 cancion.addEventListener("loadedmetadata", prepararCancion);
 
 boton.addEventListener("click", () => {
-    rosa.currentTime = 0;
-    rosa.play().catch(() => {});
+    if (rosa) {
+        rosa.currentTime = 0;
+        rosa.play().catch(() => {});
+    }
 });
 
-botonMusica.addEventListener("click", async () => {
+botonMusica.addEventListener("click", () => {
     if (cancion.paused) {
-        try {
-            if (cancion.ended) {
-                cancion.currentTime = 7;
-            } else {
-                prepararCancion();
-            }
+        if (cancion.ended) {
+            cancion.currentTime = 7;
+            inicioPreparado = true;
+        } else {
+            prepararCancion();
+        }
 
-            await cancion.play();
-            estadoMusica.textContent = "Reproduciendo para ti ♡";
-        } catch (error) {
-            estadoMusica.textContent =
-                "No se pudo reproducir. Intenta nuevamente.";
+        const reproduccion = cancion.play();
+
+        if (reproduccion !== undefined) {
+            reproduccion
+                .then(() => {
+                    estadoMusica.textContent = "Reproduciendo para ti ♡";
+                })
+                .catch((error) => {
+                    console.error("Error al reproducir:", error);
+                    estadoMusica.textContent =
+                        "No se pudo reproducir. Toca nuevamente.";
+                });
         }
     } else {
         cancion.pause();
@@ -47,6 +58,7 @@ botonMusica.addEventListener("click", async () => {
 cancion.addEventListener("play", () => {
     iconoMusica.textContent = "Ⅱ";
     textoMusica.textContent = "Pausar canción";
+    estadoMusica.textContent = "Reproduciendo para ti ♡";
 });
 
 cancion.addEventListener("pause", () => {
@@ -61,13 +73,12 @@ cancion.addEventListener("ended", () => {
 });
 
 cancion.addEventListener("error", () => {
+    console.error("Error de audio:", cancion.error);
     estadoMusica.textContent = "No se pudo cargar la canción.";
 });
 
 document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) {
+    if (!document.hidden && rosa) {
         rosa.play().catch(() => {});
     }
 });
-
-cancion.load();
