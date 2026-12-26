@@ -6,7 +6,7 @@ body {
     margin: 0;
     min-height: 100vh;
     background:
-        radial-gradient(ellipse at 50% 40%, #38203b 0%, #170f20 48%, #09070d 100%);
+        radial-gradient(ellipse at 50% 38%, #48233f 0%, #211126 48%, #09070d 100%);
     color: #fff1f5;
     font-family: Georgia, "Times New Roman", serif;
 }
@@ -16,8 +16,22 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 35px 18px;
+    padding: 38px 18px;
     overflow: hidden;
+    position: relative;
+}
+
+.estrellas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .45;
+    background-image:
+        radial-gradient(2px 2px at 20% 25%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 80% 15%, #f7b8d2 50%, transparent 100%),
+        radial-gradient(2px 2px at 70% 75%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 15% 80%, #f7b8d2 50%, transparent 100%);
+    background-size: 230px 230px;
 }
 
 .contenido {
@@ -39,9 +53,21 @@ body {
 h1 {
     font-size: clamp(38px, 10vw, 62px);
     font-weight: normal;
-    margin: 0 0 20px;
+    line-height: 1.08;
+    margin: 0 0 12px;
     color: #ffe4ed;
     text-shadow: 0 0 25px #e68aaa55;
+}
+
+h1 span {
+    color: #f2a9c5;
+    font-style: italic;
+}
+
+.separador {
+    color: #e9a2bd;
+    font-size: 25px;
+    margin: 8px 0 18px;
 }
 
 .rosa {
@@ -68,19 +94,75 @@ h1 {
 }
 
 button {
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.boton-rosa {
     border: 1px solid #d98ba9;
     background: #8e4266;
     color: white;
     padding: 14px 25px;
     border-radius: 30px;
     font-size: 14px;
-    cursor: pointer;
-    transition: .25s;
 }
 
 button:hover {
-    background: #b45b83;
     transform: scale(1.04);
+    filter: brightness(1.15);
+}
+
+.musica {
+    margin: 34px auto 0;
+    padding: 22px 18px;
+    max-width: 340px;
+    border: 1px solid #b76b8b66;
+    border-radius: 20px;
+    background: #ffffff08;
+    box-shadow: 0 0 30px #e65d9a12;
+}
+
+.nota {
+    color: #f0a9c6;
+    font-size: 30px;
+}
+
+.titulo-musica {
+    color: #d8a9bd;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 8px 0;
+}
+
+.nombre-cancion {
+    color: #ffe4ed;
+    font-size: 23px;
+    margin: 10px 0 18px;
+    font-style: italic;
+}
+
+.boton-musica {
+    border: 1px solid #e6a0bd;
+    background: linear-gradient(135deg, #a94e76, #713452);
+    color: white;
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-size: 14px;
+    min-width: 205px;
+}
+
+#icono-musica {
+    margin-right: 8px;
+}
+
+.estado-musica {
+    color: #cda9ba;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    margin: 14px 0 0;
 }
 
 .firma {
@@ -91,10 +173,14 @@ button:hover {
 
 @media (max-width: 480px) {
     .contenedor {
-        padding: 25px 15px;
+        padding: 30px 15px;
     }
 
     .rosa {
         width: min(100%, 340px);
+    }
+
+    .mensaje {
+        font-size: 16px;
     }
 }

@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#100b16">
-    <title>Solo Para Ti</title>
+    <meta name="description" content="Un detalle especial, Solo Para Ti, Bris.">
+    <title>Solo Para Ti, Bris</title>
     <link rel="stylesheet" href="static/css/solo_para_ti.css">
 </head>
 <body>
@@ -14,17 +15,12 @@
         <section class="contenido">
             <p class="subtitulo">UN DETALLE HECHO CON CARIÑO</p>
 
-            <h1>Solo para ti</h1>
+            <h1>Solo Para Ti,<br><span>Bris</span></h1>
+
+            <div class="separador">♡</div>
 
             <div class="rosa">
-                <video
-                    id="rosa"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="auto"
-                >
+                <video id="rosa" autoplay muted loop playsinline preload="auto">
                     <source src="static/videos/rose.mp4" type="video/mp4">
                     Tu navegador no puede reproducir este video.
                 </video>
@@ -32,16 +28,35 @@
 
             <p class="mensaje">
                 Hay detalles que no necesitan muchas palabras.
-                Esta rosa es uno de ellos.
+                Esta rosa es para ti, Bris.
             </p>
 
-            <button id="boton" type="button">
+            <button id="boton" class="boton-rosa" type="button">
                 Volver a ver mi rosa
             </button>
+
+            <div class="musica">
+                <div class="nota">♫</div>
+                <p class="titulo-musica">Una canción para ti</p>
+                <p class="nombre-cancion">Mi Bello Ángel</p>
+
+                <button id="boton-musica" class="boton-musica" type="button">
+                    <span id="icono-musica">▶</span>
+                    <span id="texto-musica">Reproducir canción</span>
+                </button>
+
+                <p id="estado-musica" class="estado-musica">
+                    Una melodía dedicada a ti ♡
+                </p>
+            </div>
 
             <p class="firma">Con cariño ♡</p>
         </section>
     </main>
+
+    <audio id="cancion" preload="none">
+        <source src="static/audio/mi_bello_angel.mp3" type="audio/mpeg">
+    </audio>
 
     <script src="static/js/solo_para_ti.js"></script>
 </body>
