@@ -6,6 +6,19 @@ const iconoMusica = document.getElementById("icono-musica");
 const textoMusica = document.getElementById("texto-musica");
 const estadoMusica = document.getElementById("estado-musica");
 
+let inicioPreparado = false;
+
+function prepararCancion() {
+    if (!inicioPreparado && cancion.readyState >= 1) {
+        if (cancion.duration > 7) {
+            cancion.currentTime = 7;
+            inicioPreparado = true;
+        }
+    }
+}
+
+cancion.addEventListener("loadedmetadata", prepararCancion);
+
 boton.addEventListener("click", () => {
     rosa.currentTime = 0;
     rosa.play().catch(() => {});
@@ -14,15 +27,17 @@ boton.addEventListener("click", () => {
 botonMusica.addEventListener("click", async () => {
     if (cancion.paused) {
         try {
-            if (cancion.currentTime === 0 || cancion.ended) {
+            if (cancion.ended) {
                 cancion.currentTime = 7;
+            } else {
+                prepararCancion();
             }
 
             await cancion.play();
             estadoMusica.textContent = "Reproduciendo para ti ♡";
         } catch (error) {
             estadoMusica.textContent =
-                "No se pudo reproducir la canción.";
+                "No se pudo reproducir. Intenta nuevamente.";
         }
     } else {
         cancion.pause();
@@ -46,8 +61,7 @@ cancion.addEventListener("ended", () => {
 });
 
 cancion.addEventListener("error", () => {
-    estadoMusica.textContent =
-        "Falta agregar la canción MP3 a la página.";
+    estadoMusica.textContent = "No se pudo cargar la canción.";
 });
 
 document.addEventListener("visibilitychange", () => {
@@ -55,3 +69,5 @@ document.addEventListener("visibilitychange", () => {
         rosa.play().catch(() => {});
     }
 });
+
+cancion.load();
